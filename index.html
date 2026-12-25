@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Jarwin James D. Munar, aspiring System Developer and Web Developer.">
+  <title>Jarwin James D. Munar | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root {
+      --bg: #08111f; 
+      --panel: #101d30; 
+      --panel2: #13243a;
+      --text: #edf4ff; 
+      --muted: #a8b7cc; 
+      --accent: #69d5ff;
+      --accent2: #8c9dff; 
+      --line: rgba(174,202,238,.15);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(8,17,31,.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: .04em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; list-style: none; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { min-height: 620px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 55px; padding-top: 80px; padding-bottom: 90px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .2em; font-size: .76rem; font-weight: 700; }
+    h1,h2,h3 { font-family: Manrope, sans-serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); letter-spacing: -.055em; margin: 18px 0 12px; }
+    h1 span { color: var(--accent); }
+    .role { color: #c6d6ec; font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; letter-spacing: .08em; }
+    .tagline { max-width: 590px; margin: 24px 0 30px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 21px; border-radius: 9px; font-weight: 700; border: 1px solid var(--accent); transition: .2s; }
+    .btn.primary { color: #06111c; background: var(--accent); }
+    .btn.secondary { color: var(--text); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(105,213,255,.16); }
+    .hero-card { background: linear-gradient(145deg, rgba(105,213,255,.13), rgba(140,157,255,.07)); border: 1px solid var(--line); border-radius: 25px; padding: 32px; box-shadow: 0 25px 70px rgba(0,0,0,.22); }
+    .avatar { width: 116px; height: 116px; border-radius: 28px; display: grid; place-items: center; background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #071321; font: 800 2.4rem Manrope; margin-bottom: 24px; }
+    .hero-card h3 { font-size: 1.25rem; margin-bottom: 9px; }
+    .hero-card p { color: var(--muted); font-size: .94rem; }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .stat { background: rgba(5,14,27,.45); border: 1px solid var(--line); padding: 14px; border-radius: 12px; }
+    .stat strong { display: block; color: var(--accent); font: 800 1.3rem Manrope; }
+    .stat small { color: var(--muted); }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 35px; }
+    .section-head h2 { font-size: clamp(2rem,4vw,3rem); margin: 9px 0 10px; letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); max-width: 650px; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 24px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 27px; }
+    .panel p { color: var(--muted); }
+    .focus-list { display: grid; gap: 13px; }
+    .focus-item { display: flex; gap: 12px; align-items: center; color: #dce9f8; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 15px var(--accent); flex: 0 0 auto; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
+    .skill { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 17px; color: #dce9f8; font-weight: 600; }
+    .skill::before { content: "✦"; color: var(--accent); margin-right: 9px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { background: linear-gradient(145deg,var(--panel),#0d192a); border: 1px solid var(--line); border-radius: 17px; padding: 25px; display: flex; flex-direction: column; }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 15px; }
+    .project-number { color: var(--accent); font: 800 1.15rem Manrope; }
+    .category { color: var(--accent2); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; text-align: right; }
+    .project h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .project p { color: var(--muted); font-size: .93rem; margin-bottom: 17px; }
+    .project h4 { font-size: .83rem; color: #dce9f8; margin-bottom: 8px; }
+    .project ul { padding-left: 18px; color: var(--muted); font-size: .87rem; columns: 2; }
+    .project li { margin-bottom: 4px; break-inside: avoid; }
+    .tools-grid { display: flex; flex-wrap: wrap; gap: 11px; }
+    .tool { border: 1px solid rgba(105,213,255,.28); background: rgba(105,213,255,.07); color: #d9efff; padding: 10px 15px; border-radius: 8px; font-size: .92rem; }
+    .goal { background: linear-gradient(120deg,rgba(105,213,255,.12),rgba(140,157,255,.1)); border: 1px solid var(--line); border-radius: 18px; padding: 32px; color: #d6e4f5; font-size: 1.08rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .contact-card { padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
+    .contact-card small { color: var(--accent); display: block; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; margin-bottom: 7px; }
+    .contact-card p,.contact-card a { color: #dce9f8; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+    footer span { color: var(--accent); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 65px; }
+      .hero-card { max-width: 500px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      nav { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 10px; }
+      .nav-links { gap: 14px; flex-wrap: wrap; font-size: .82rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      section { padding: 62px 0; }
+      .project ul { columns: 1; }
+      .hero { gap: 35px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">J<span>M</span>.</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li><li><a href="#tools">Tools</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <header class="hero container" id="home">
+      <div>
+        <p class="eyebrow">Welcome to my portfolio</p>
+        <h1>JARWIN JAMES D. MUNAR</h1>
+        <p class="role">SYSTEM DEVELOPER&nbsp; | &nbsp;WEB DEVELOPER</p>
+        <p class="tagline">“Turning ideas into functional and meaningful digital solutions.”</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore My Projects</a>
+          <a class="btn secondary" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">JM</div>
+        <h3>Aspiring System Developer</h3>  
+        <p>Bachelor of Science in Information Technology 
+          <br>-Major in Information Manangement</p>
+        <div class="mini-stats">
+          <div class="stat"><strong>7</strong><small>Practice projects</small></div>
+          <div class="stat"><strong>BSIT</strong><small>Academic program</small></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">A little introduction</p><h2>About Me</h2></div>
+        <div class="about-grid">
+          <div class="panel"><p>I am a Bachelor of Science in Information Technology with a strong interest in system development, software application development, and exploring innovative technologies. My goal is to become a skilled System Developer who creates practical, efficient, and user-friendly solutions to real-world problems.</p></div>
+          <div class="panel focus-list">
+            <div class="focus-item"><span class="dot"></span>System and application development</div>
+            <div class="focus-item"><span class="dot"></span>Web technologies</div>
+            <div class="focus-item"><span class="dot"></span>Database fundamentals</div>
+            <div class="focus-item"><span class="dot"></span>Practical problem-solving</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">What I can work with</p><h2>Technical Skills</h2><p>Foundational knowledge and developing skills across programming, web development, databases, and productivity tools.</p></div>
+        <div class="skills-grid">
+          <div class="skill">Programming Fundamentals</div><div class="skill">HTML and CSS</div>
+          <div class="skill">JavaScript Fundamentals</div><div class="skill">Database Fundamentals</div>
+          <div class="skill">PHP and MySQL Fundamentals</div><div class="skill">System Analysis and Design</div>
+          <div class="skill">Microsoft Office Applications</div><div class="skill">Google Workspace</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Selected academic work</p><h2>Academic &amp; Practice Projects</h2><p>A collection of systems and websites developed as part of my learning and practice in information technology.</p></div>
+        <div class="projects-grid">
+          <article class="project">
+            <div class="project-top"><span class="project-number">01</span><span class="category">Web-Based Application</span></div>
+            <h3>Online Sign-Up and Registration System</h3>
+            <p>A registration system designed to allow users to create accounts, enter personal information, and manage their registration details.</p>
+            <h4>Key Features</h4><ul><li>User Registration</li><li>Form Validation</li><li>Password Strength Indicator</li><li>Show/Hide Password</li><li>Terms and Conditions</li><li>Account Management</li></ul>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-number">02</span><span class="category">Web-Based Management System</span></div>
+            <h3>SALVA ROSA – Restaurant Ordering and Management System</h3>
+            <p>A restaurant management system designed to streamline customer ordering, reservations, menu management, inventory monitoring, and restaurant operations.</p>
+            <h4>Key Features</h4><ul><li>Customer Registration and Login</li><li>Online Food Ordering</li><li>Menu and Category Management</li><li>Shopping Cart and Order Summary</li><li>Reservation Management</li><li>Order Status Monitoring</li><li>Inventory Management</li><li>Admin and Staff Dashboard</li></ul>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-number">03</span><span class="category">Web-Based Management System</span></div>
+            <h3>Hotel Management System</h3>
+            <p>A hotel management system designed to simplify hotel operations by managing room bookings, guest information, reservations, and payment transactions.</p>
+            <h4>Key Features</h4><ul><li>User Account Management</li><li>Room Management</li><li>Room Booking and Reservations</li><li>Guest Information Management</li><li>Booking Status Monitoring</li><li>Payment Management</li><li>Admin Dashboard</li><li>Receptionist and Cashier Access</li></ul>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-number">04</span><span class="category">Arduino-Based Information System</span></div>
+            <h3>Campus Information Kiosk and Guide System</h3>
+            <p>An interactive campus information kiosk designed to help students and visitors access school information, locate rooms, and view important student service requirements.</p>
+            <h4>Key Features</h4><ul><li>Campus Room Navigation</li><li>Enrollment Information</li><li>Registrar Requirements</li><li>Certificate of Grades Information</li><li>Certificate of Enrollment Information</li><li>Arduino Uno R3 Integration</li><li>PHP and MySQL Database Integration</li><li>QR Code and Printing Guide</li></ul>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-number">05</span><span class="category">E-Commerce Website</span></div>
+            <h3>StyleHub – Online Shopping Website</h3>
+            <p>An online shopping website designed to showcase products through an organized and user-friendly interface, allowing visitors to browse different product categories.</p>
+            <h4>Key Features</h4><ul><li>Home Page</li><li>Product Catalog</li><li>Product Categories</li><li>Product Display and Images</li><li>About Us Page</li><li>Contact Us Page</li><li>Responsive Website Layout</li><li>Modern User Interface</li></ul>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-number">06</span><span class="category">E-Commerce Website</span></div>
+            <h3>MUNARO – iPhone Online Shopping Website</h3>
+            <p>An online product showcase website focused on Apple iPhone models, featuring product information, organized listings, and pricing in Philippine pesos.</p>
+            <h4>Key Features</h4><ul><li>iPhone Product Listings</li><li>Product Categories</li><li>Product Information and Details</li><li>Philippine Peso Pricing</li><li>Price Sorting</li><li>Interactive Hover Effects</li><li>Organized Product Display</li><li>HTML-Based Website Design</li></ul>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-number">07</span><span class="category">Web-Based Product Showcase</span></div>
+            <h3>Coffee Cart Cafe – Coffee Shop Website</h3>
+            <p>A coffee shop website designed to showcase different beverages and menu selections with an organized layout, attractive product presentation, and pricing information.</p>
+            <h4>Key Features</h4><ul><li>Coffee Shop Homepage</li><li>Matcha Product Category</li><li>Iced Coffee Category</li><li>Non-Coffee Category</li><li>Product Listings</li><li>Product Descriptions</li><li>Product Pricing</li><li>Organized Menu Display</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">My working toolkit</p><h2>Tools &amp; Technologies</h2></div>
+        <div class="tools-grid">
+          <span class="tool">Visual Studio Code</span><span class="tool">HTML</span><span class="tool">CSS</span>
+          <span class="tool">JavaScript</span><span class="tool">PHP</span><span class="tool">MySQL</span>
+          <span class="tool">Figma</span><span class="tool">Canva</span><span class="tool">Google Workspace</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="goal">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Where I am headed</p><h2>Career Goal</h2></div>
+        <div class="goal">To continuously improve my technical knowledge, gain real-world experience, and become a professional System Developer capable of creating innovative and useful information systems.</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Let's connect</p><h2>Contact Information</h2><p>Have a project, opportunity, or idea to discuss? Feel free to reach out.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><small>Email</small><a href="mailto:jarwinmunar@gmail.com">jarwinmunar@gmail.com</a></div>
+          <div class="contact-card"><small>Contact Number</small><a href="tel:+639912344368">+63 991 234 4368</a></div>
+          <div class="contact-card"><small>Location</small><p>San Julian Norte, Agoo, La Union, Philippines</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">Thank you for viewing my portfolio! <span>— Jarwin James D. Munar</span></div></footer>
+</body>
+</html>
